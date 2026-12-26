@@ -1,0 +1,107 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEXAREG | Administración</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .admin-contenedor {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 25px;
+            background: #13101e;
+            border: 1px solid #9147ff;
+            border-radius: 15px;
+        }
+
+        .admin-contenedor h1 {
+            color: #c69aff;
+            text-align: center;
+        }
+
+        .admin-contenedor input {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            margin: 15px 0;
+            background: #08070e;
+            color: white;
+            border: 1px solid #9147ff;
+            border-radius: 8px;
+        }
+
+        .admin-contenedor button {
+            width: 100%;
+            padding: 13px;
+            background: #9147ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #mensajeAdmin {
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="admin-contenedor">
+        <h1>VEXAREG ADMIN</h1>
+        <p>Acceso exclusivo de administración</p>
+<div style="display:block !important;"></div>
+        <form id="formularioLogin">
+            <input
+                type="email"
+                id="correoAdmin"
+                placeholder="Correo electrónico"
+                required
+            >
+
+            <input
+                type="password"
+                id="claveAdmin"
+                placeholder="Contraseña"
+                required
+            >
+
+            <button type="submit">INICIAR SESIÓN</button>
+        </form></div>
+
+        <p id="mensajeAdmin"></p>
+        <div id="panelAdmin" style="display:none;">
+    <h2>Panel de administración</h2>
+
+    <button onclick="mostrarFormulario('entrenamiento')">
+        CARTAS Y ENTRENAMIENTOS
+    </button>
+
+    <button onclick="mostrarFormulario('formacion')">
+        FORMACIONES
+    </button>
+
+    <button onclick="mostrarFormulario('regate')">
+        REGATES
+    </button>
+
+    <button onclick="mostrarFormulario('consejo')">
+        CONSEJOS
+    </button>
+<div id="formularioContenido"></div>
+</div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+</html>

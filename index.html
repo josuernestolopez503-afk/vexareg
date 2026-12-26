@@ -1,0 +1,381 @@
+ 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="VEXAREG: entrenamientos, formaciones, regates y consejos de eFootball.">
+
+    <title>VEXAREG | eFootball competitivo</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= CABECERA ================= -->
+
+<header class="header">
+
+    <a class="logo" href="#" onclick="showPage('inicio'); return false;">
+        VEXA<span>REG</span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">
+        ☰
+    </button>
+
+    <nav class="navbar">
+
+        <a href="#" onclick="showPage('inicio'); return false;">Inicio</a>
+
+        <a href="#" onclick="showPage('entrenamientos'); return false;">Entrenamientos</a>
+
+        <a href="#" onclick="showPage('formaciones'); return false;">Formaciones</a>
+
+        <a href="#" onclick="showPage('regates'); return false;">Regates</a>
+
+        <a href="#" onclick="showPage('consejos'); return false;">Consejos</a>
+
+        <a href="#" onclick="showPage('favoritos'); return false;">Mis Favoritos</a>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+<!-- ================= INICIO ================= -->
+
+<section id="inicio" class="pagina activa">
+
+    <div class="portada">
+
+        <p class="subtitulo">eFOOTBALL COMPETITIVE COMMUNITY</p>
+
+        <h1>THE NEXT LEVEL OF <span>eFOOTBALL</span></h1>
+
+        <p>DOMINA EL JUEGO. MEJORA TU NIVEL.</p>
+
+        <button onclick="showPage('entrenamientos')" class="boton-principal">
+            EXPLORAR CONTENIDO
+        </button>
+
+    </div>
+
+
+    <div class="bienvenida">
+
+        <h2>BIENVENIDO A VEXAREG</h2>
+
+        <p>
+            Descubre entrenamientos, tácticas, regates y consejos
+            para mejorar tu rendimiento competitivo.
+        </p>
+
+    </div>
+
+
+    <div class="categorias">
+
+        <button class="categoria" onclick="showPage('entrenamientos')">
+            <span>⚽</span>
+            <h3>ENTRENAMIENTOS</h3>
+            <p>Mejora tus jugadores.</p>
+        </button>
+
+        <button class="categoria" onclick="showPage('formaciones')">
+            <span>📋</span>
+            <h3>FORMACIONES</h3>
+            <p>Descubre nuevas tácticas.</p>
+        </button>
+
+        <button class="categoria" onclick="showPage('regates')">
+            <span>🎮</span>
+            <h3>REGATES</h3>
+            <p>Domina los movimientos.</p>
+        </button>
+
+        <button class="categoria" onclick="showPage('consejos')">
+            <span>🏆</span>
+            <h3>CONSEJOS</h3>
+            <p>Sube tu nivel competitivo.</p>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ENTRENAMIENTOS ================= -->
+
+<section id="entrenamientos" class="pagina catalogo">
+
+    <button class="volver" onclick="showPage('inicio')">
+        ← INICIO
+    </button>
+
+    <div class="encabezado-seccion">
+
+        <h1>ENTRENAMIENTOS</h1>
+
+        <p>
+            Encuentra la progresión recomendada para tus jugadores.
+        </p>
+
+    </div>
+
+
+    <!-- BUSCADOR Y FILTROS -->
+
+    <div class="filtros-jugadores">
+
+        <input
+            type="search"
+            id="buscarJugador"
+            placeholder="Buscar jugador..."
+        >
+
+        <select id="filtroPosicion">
+
+            <option value="">Todas las posiciones</option>
+            <option value="DC">Delantero centro</option>
+            <option value="EI">Extremo izquierdo</option>
+            <option value="ED">Extremo derecho</option>
+            <option value="MP">Mediapunta</option>
+            <option value="MC">Mediocentro</option>
+            <option value="MCD">Mediocentro defensivo</option>
+            <option value="LI">Lateral izquierdo</option>
+            <option value="LD">Lateral derecho</option>
+            <option value="CT">Central</option>
+            <option value="PT">Portero</option>
+
+        </select>
+
+
+        <select id="filtroEstilo">
+
+            <option value="">Todos los estilos</option>
+            <option value="Cazagoles">Cazagoles</option>
+            <option value="Delantero de referencia">Delantero de referencia</option>
+            <option value="Extremo prolífico">Extremo prolífico</option>
+            <option value="Creador de juego">Creador de juego</option>
+            <option value="Organizador">Organizador</option>
+            <option value="Destructor">Destructor</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- TARJETAS DINÁMICAS -->
+
+    <div class="catalogo-jugadores" id="catalogoJugadores">
+
+        <!-- Entrenamientos cargados desde Supabase -->
+
+    </div>
+
+</section>
+
+
+<!-- ================= FORMACIONES ================= -->
+
+<section id="formaciones" class="pagina catalogo">
+
+    <button class="volver" onclick="showPage('inicio')">
+        ← INICIO
+    </button>
+
+    <div class="encabezado-seccion">
+
+        <h1>FORMACIONES</h1>
+
+        <p>
+            Explora sistemas tácticos y configuraciones competitivas.
+        </p>
+
+    </div>
+
+
+    <!-- TARJETAS DINÁMICAS DE FORMACIONES -->
+
+    <div class="lista-formaciones" id="listaFormaciones">
+
+        <!-- Las formaciones aparecerán desde Supabase -->
+
+    </div>
+
+</section>
+
+
+<!-- ================= REGATES ================= -->
+
+<section id="regates" class="pagina catalogo">
+
+    <button class="volver" onclick="showPage('inicio')">
+        ← INICIO
+    </button>
+
+    <div class="encabezado-seccion">
+
+        <h1>REGATES</h1>
+
+        <p>
+            Aprende movimientos técnicos y mejora tu habilidad.
+        </p>
+
+    </div>
+
+
+    <!-- TARJETAS DINÁMICAS DE REGATES -->
+
+    <div class="lista-tutoriales" id="listaRegates">
+
+        <!-- Los regates aparecerán desde Supabase -->
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONSEJOS ================= -->
+
+<section id="consejos" class="pagina catalogo">
+
+    <button class="volver" onclick="showPage('inicio')">
+        ← INICIO
+    </button>
+
+    <div class="encabezado-seccion">
+
+        <h1>CONSEJOS</h1>
+
+        <p>
+            Aprende estrategias para mejorar tu rendimiento.
+        </p>
+
+    </div>
+
+
+    <!-- TARJETAS DINÁMICAS DE CONSEJOS -->
+
+    <div class="lista-tutoriales" id="listaConsejos">
+
+        <!-- Los consejos aparecerán desde Supabase -->
+
+    </div>
+
+</section>
+
+
+<!-- ================= FAVORITOS ================= -->
+
+<section id="favoritos" class="pagina">
+
+    <h1>MIS FAVORITOS</h1>
+
+    <p class="descripcion-seccion">
+        Tus cartas favoritas de VEXAREG.
+    </p>
+
+    <div
+        id="catalogo-favoritos"
+        class="catalogo-jugadores"
+    ></div>
+
+    <p id="sin-favoritos">
+        Todavía no tienes cartas favoritas.
+    </p>
+
+</section>
+
+
+<!-- ================= VISOR DE IMÁGENES ================= -->
+
+<div
+    id="visorImagen"
+    class="visor-imagen"
+    onclick="cerrarImagen()"
+>
+
+    <button class="cerrar-visor" aria-label="Cerrar">
+        ×
+    </button>
+
+    <img
+        id="imagenAmpliada"
+        src=""
+        alt="Imagen ampliada"
+    >
+
+</div>
+
+</main>
+
+
+<!-- ================= PIE DE PÁGINA ================= -->
+
+<footer class="footer">
+
+    <h2>VEXAREG</h2>
+
+    <p>Tu espacio de eFootball competitivo.</p>
+
+    <p>© 2026 VEXAREG. Contenido independiente.</p>
+
+</footer>
+
+
+<!-- ================= ICONOS DE PROGRESIÓN ================= -->
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
+    <symbol id="icon-tiro" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="5"/>
+        <path d="M24 1v11 M24 36v11 M1 24h11 M36 24h11" stroke="currentColor" stroke-width="5"/>
+        <circle cx="24" cy="24" r="4" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="icon-pase" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="19" fill="currentColor"/>
+        <path d="M24 12l7 5-3 8H20l-3-8z M17 17l-8 2-2 8 7 5 7-7 M31 17l8 2 2 8-7 5-6-7 M14 32l6 5 8-1 6-5" fill="none" stroke="#fff" stroke-width="2.5"/>
+    </symbol>
+
+    <symbol id="icon-regate" viewBox="0 0 48 48">
+        <path d="M12 42L24 5l12 37z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="icon-destreza" viewBox="0 0 48 48">
+        <path d="M5 13L38 5l-8 12 13 7L10 32l8-11z M9 37l30-7" fill="none" stroke="currentColor" stroke-width="5"/>
+    </symbol>
+
+    <symbol id="icon-piernas" viewBox="0 0 48 48">
+        <path d="M5 29l8-5 5-13 8-2 5 12 11 5 2 7H5z" fill="currentColor"/>
+        <path d="M7 37h34" stroke="currentColor" stroke-width="4" stroke-dasharray="4 3"/>
+    </symbol>
+
+    <symbol id="icon-aerea" viewBox="0 0 48 48">
+        <path d="M8 21L24 6l16 15 M8 38L24 23l16 15" fill="none" stroke="currentColor" stroke-width="6"/>
+    </symbol>
+
+    <symbol id="icon-defensa" viewBox="0 0 48 48">
+        <path d="M7 5h34v21L24 44 7 26z" fill="none" stroke="currentColor" stroke-width="5"/>
+        <path d="M24 7v32" stroke="currentColor" stroke-width="3"/>
+    </symbol>
+
+</svg>
+
+
+<!-- ================= CONEXIÓN SUPABASE ================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
